@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard Solutions - Protecting Your Digital World</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background: #111827;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated grid and dot background */
+        body::before {
+            content: '';
+            position: fixed; /* Fixed so it doesn't scroll with content */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            
+            /* Two layers of background: moving grid and static, pulsing dots */
+            background-image: 
+                radial-gradient(circle, #0c4a6e 1px, transparent 1px),
+                repeating-linear-gradient(45deg, #1f2937, #1f2937 1px, transparent 1px, transparent 10px);
+            background-size: 50px 50px, 20px 20px;
+            background-position: 0 0, 0 0;
+            animation: move-grid 20s linear infinite, pulse-dots 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes move-grid {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 50px 50px;
+            }
+        }
+        
+        @keyframes pulse-dots {
+            from {
+                opacity: 0.5;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .section-container {
+            min-height: calc(100vh - 80px); /* Adjust for header height */
+            padding-top: 80px; /* Offset for sticky header */
+        }
+
+        /* Initial state for elements that will animate */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* Final state when in view */
+        .animate-on-scroll.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        #threat-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background-color: #0d1321;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-90 backdrop-blur-sm shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 mr-2 text-cyan-400">
+                  <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-.75 2.126l.51 2.553a3 3 0 001.07 1.845 18.218 18.218 0 006.142 4.675 18.218 18.218 0 006.142-4.675 3 3 0 001.07-1.845l.51-2.553a3 3 0 00-.75-2.126v-3A5.25 5.25 0 0012 1.5zM8.25 6a3.75 3.75 0 117.5 0v2.25a.75.75 0 01-1.5 0V6a2.25 2.25 0 00-2.25-2.25h-1.5A2.25 2.25 0 008.25 6v2.25a.75.75 0 01-1.5 0V6z" clip-rule="evenodd" />
+                </svg>
+                <a href="#" class="text-2xl font-bold text-cyan-400">CyberGuard Solutions</a>
+            </div>
+            <div class="space-x-4 md:space-x-8">
+                <a href="#home-section" class="text-sm md:text-base font-semibold text-gray-300 hover:text-cyan-400 transition-colors">Home</a>
+                <a href="#threat-monitor-section" class="text-sm md:text-base font-semibold text-gray-300 hover:text-cyan-400 transition-colors">Threat Monitor</a>
+                <a href="#services-section" class="text-sm md:text-base font-semibold text-gray-300 hover:text-cyan-400 transition-colors">Services</a>
+                <a href="#about-section" class="text-sm md:text-base font-semibold text-gray-300 hover:text-cyan-400 transition-colors">About Us</a>
+                <a href="#contact-section" class="text-sm md:text-base font-semibold text-gray-300 hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4">
+
+        <!-- Home Section -->
+        <section id="home-section" class="section-container flex items-center text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="animate-on-scroll text-5xl md:text-7xl font-extrabold leading-tight tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
+                    Your Shield in a Digital World
+                </h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto animate-on-scroll" style="transition-delay: 150ms;">
+                    We provide cutting-edge cybersecurity solutions to protect your business from evolving threats.
+                </p>
+                <a href="#services-section" class="mt-8 inline-block px-8 py-3 text-lg font-bold text-white bg-cyan-600 rounded-full shadow-lg hover:bg-cyan-700 transition-colors transform hover:scale-105 animate-on-scroll" style="transition-delay: 300ms;">
+                    Explore Our Services
+                </a>
+            </div>
+        </section>
+        
+        <!-- Threat Monitor Section -->
+        <section id="threat-monitor-section" class="section-container flex flex-col items-center justify-center text-center">
+            <div class="max-w-3xl mx-auto mb-8 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold text-cyan-400 mb-4">Real-Time Threat Monitor</h2>
+                <p class="text-lg md:text-xl text-gray-300">
+                    This monitor shows a live simulation of cyber threats being launched against a network, and how our systems instantly detect and neutralize them.
+                </p>
+            </div>
+            <div class="w-full h-[600px] bg-gray-900 rounded-2xl shadow-2xl overflow-hidden border border-gray-700">
+                <canvas id="threat-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features-section" class="py-20">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="animate-on-scroll text-3xl md:text-4xl font-bold text-cyan-400 mb-4">Why Choose Us?</h2>
+                <p class="animate-on-scroll text-lg text-gray-300 mb-12 max-w-2xl mx-auto" style="transition-delay: 150ms;">
+                    We combine technical expertise with a commitment to your security, making us your trusted partner in cybersecurity.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="animate-on-scroll bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700">
+                        <div class="text-6xl text-cyan-400 mb-4 text-center">
+                            <!-- SVG for Expertise -->
+                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 12h2m10 0h2M3 12h2m10 0h2m-4 8v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2 2 0 012-2h4a2 2 0 012 2zm2-8v1a2 2 0 01-2 2H8a2 2 0 01-2-2v-1a2 2 0 012-2h4a2 2 0 012 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Technical Expertise</h3>
+                        <p class="text-gray-400 text-sm">Our team holds top-tier certifications and decades of combined experience in the field.</p>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="animate-on-scroll bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700" style="transition-delay: 150ms;">
+                        <div class="text-6xl text-cyan-400 mb-4 text-center">
+                            <!-- SVG for Proactive -->
+                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Proactive Defense</h3>
+                        <p class="text-gray-400 text-sm">We don't just react to threats; we anticipate them with continuous monitoring and analysis.</p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="animate-on-scroll bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700" style="transition-delay: 300ms;">
+                        <div class="text-6xl text-cyan-400 mb-4 text-center">
+                            <!-- SVG for Partnership -->
+                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h3a2 2 0 002-2v-5a2 2 0 00-2-2h-3v8zM10 11V9"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Client Partnership</h3>
+                        <p class="text-gray-400 text-sm">Your security is our priority. We work with you to build a tailored strategy that fits your unique needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process Section -->
+        <section id="process-section" class="py-20">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="animate-on-scroll text-3xl md:text-4xl font-bold text-cyan-400 mb-4">How It Works: Our Process</h2>
+                <p class="animate-on-scroll text-lg text-gray-300 mb-12 max-w-2xl mx-auto" style="transition-delay: 150ms;">
+                    We follow a proven, collaborative process to ensure your security needs are met with precision and care.
+                </p>
+                <div class="relative flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 md:space-x-8">
+                    <!-- Connector line for desktop -->
+                    <div class="absolute hidden md:block w-full h-1 bg-gray-700 top-1/2 left-0 right-0 transform -translate-y-1/2 -z-10"></div>
+                    <!-- Connector line for mobile -->
+                    <div class="absolute md:hidden w-1 h-full bg-gray-700 top-0 bottom-0 left-1/2 transform -translate-x-1/2 -z-10"></div>
+
+                    <!-- Step 1: Consultation -->
+                    <div class="animate-on-scroll flex-1 bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700 z-10">
+                        <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4 bg-cyan-600 rounded-full text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">1. Consultation</h3>
+                        <p class="text-gray-400 text-sm">We start by understanding your unique business and security challenges.</p>
+                    </div>
+
+                    <!-- Step 2: Analysis & Strategy -->
+                    <div class="animate-on-scroll flex-1 bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700 z-10" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4 bg-cyan-600 rounded-full text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 4h4a2 2 0 002-2v-6a2 2 0 00-2-2h-4a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">2. Analysis & Strategy</h3>
+                        <p class="text-gray-400 text-sm">Our experts perform an in-depth analysis and design a tailored security strategy for you.</p>
+                    </div>
+                    
+                    <!-- Step 3: Implementation -->
+                    <div class="animate-on-scroll flex-1 bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700 z-10" style="transition-delay: 400ms;">
+                        <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4 bg-cyan-600 rounded-full text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M12 16h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">3. Implementation</h3>
+                        <p class="text-gray-400 text-sm">We deploy our cutting-edge solutions and integrate them seamlessly into your existing infrastructure.</p>
+                    </div>
+
+                    <!-- Step 4: Ongoing Protection -->
+                    <div class="animate-on-scroll flex-1 bg-gray-800 rounded-xl p-6 shadow-xl border border-gray-700 z-10" style="transition-delay: 600ms;">
+                        <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4 bg-cyan-600 rounded-full text-white">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-3.12 0-5.657 1.258-7.92 3.52M2.2 11.2a10.023 10.023 0 0118.4 0M12 18c-3.12 0-5.657-1.258-7.92-3.52M2.2 14.8a10.023 10.023 0 0118.4 0"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">4. Ongoing Protection</h3>
+                        <p class="text-gray-400 text-sm">We provide continuous monitoring and updates to keep you protected from new and evolving threats.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Services Section -->
+        <section id="services-section" class="section-container">
+            <h2 class="animate-on-scroll text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12">Our Services</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Service Card 1: Penetration Testing -->
+                <div class="animate-on-scroll bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700 hover:border-cyan-400 transition-all duration-300 transform hover:scale-105">
+                    <div class="text-5xl text-cyan-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Penetration Testing</h3>
+                    <p class="text-gray-400">
+                        Simulate real-world attacks to identify and patch vulnerabilities in your systems before they can be exploited.
+                    </p>
+                </div>
+
+                <!-- Service Card 2: Threat Intelligence -->
+                <div class="animate-on-scroll bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700 hover:border-cyan-400 transition-all duration-300 transform hover:scale-105" style="transition-delay: 150ms;">
+                    <div class="text-5xl text-cyan-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Threat Intelligence</h3>
+                    <p class="text-gray-400">
+                        Stay ahead of emerging threats with our proactive monitoring, analysis, and actionable insights.
+                    </p>
+                </div>
+
+                <!-- Service Card 3: Managed Security Services -->
+                <div class="animate-on-scroll bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700 hover:border-cyan-400 transition-all duration-300 transform hover:scale-105" style="transition-delay: 300ms;">
+                    <div class="text-5xl text-cyan-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Managed Security Services</h3>
+                    <p class="text-gray-400">
+                        Let our experts handle your security operations, including monitoring, incident response, and compliance management.
+                    </p>
+                </div>
+
+                <!-- Service Card 4: Security Audits -->
+                <div class="animate-on-scroll bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700 hover:border-cyan-400 transition-all duration-300 transform hover:scale-105" style="transition-delay: 450ms;">
+                    <div class="text-5xl text-cyan-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-9.618 4.016M2.516 6.984A22.956 22.956 0 0112 3.5a22.956 22.956 0 019.484 3.484M12 12c-3 0-5 2.23-5 5s2 5 5 5 5-2.23 5-5-2-5-5-5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Security Audits</h3>
+                    <p class="text-gray-400">
+                        Comprehensive assessments of your security posture to identify gaps and ensure compliance with industry standards.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about-section" class="section-container flex items-center">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="animate-on-scroll text-4xl md:text-5xl font-bold text-cyan-400 mb-8">About CyberGuard Solutions</h2>
+                <p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-6 animate-on-scroll" style="transition-delay: 150ms;">
+                    Founded in 2015, CyberGuard Solutions was created with a simple mission: to make advanced cybersecurity accessible to businesses of all sizes. Our team of certified ethical hackers and security experts works tirelessly to build robust, proactive defense strategies that protect our clients' most valuable assets. We believe that security is not a one-time fix, but an ongoing partnership.
+                </p>
+                <div class="mt-12">
+                    <h3 class="animate-on-scroll text-2xl font-bold text-white mb-4" style="transition-delay: 300ms;">Our Core Values</h3>
+                    <ul class="text-lg text-gray-400 space-y-2 text-center animate-on-scroll" style="transition-delay: 450ms;">
+                        <li>Integrity: We operate with complete transparency and honesty.</li>
+                        <li>Innovation: We stay ahead of threats by constantly evolving our techniques.</li>
+                        <li>Excellence: We deliver unparalleled service and results.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="section-container flex items-center">
+            <div class="max-w-xl mx-auto w-full">
+                <h2 class="animate-on-scroll text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-8">Get in Touch</h2>
+                <form class="space-y-6 bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700 animate-on-scroll" style="transition-delay: 150ms;">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300">Name</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                        <textarea id="message" name="message" rows="4" class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="w-full px-6 py-3 text-lg font-bold text-white bg-cyan-600 rounded-full shadow-lg hover:bg-cyan-700 transition-colors transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-6 mt-12">
+        <div class="container mx-auto text-center text-sm md:text-base">
+            <p>&copy; 2024 CyberGuard Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for scroll and Threat Monitor animation -->
+    <script>
+        /**
+         * Sets up an Intersection Observer to add a class when an element is in view.
+         */
+        function setupIntersectionObserver() {
+            const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        // Optional: Unobserve the element after it has animated to prevent re-triggering
+                        // observer.unobserve(entry.target);
+                    } else {
+                        // Optional: Remove the in-view class when it scrolls out of view
+                        // entry.target.classList.remove('in-view');
+                    }
+                });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the element is visible
+            });
+
+            elementsToAnimate.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        /**
+         * Smooth scrolls to an element on the page when a navigation link is clicked.
+         */
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+
+        // Threat Monitor Visualization
+        let canvas, ctx, width, height;
+        let threats = [];
+        let nodes = [];
+        let explosions = [];
+        let lastThreatSpawn = 0;
+        const THREAT_SPAWN_INTERVAL = 500; // milliseconds
+
+        const ThreatType = {
+            MALWARE: 'malware',
+            PHISHING: 'phishing',
+            DOS: 'dos'
+        };
+
+        const ThreatColor = {
+            malware: '#ef4444', // Red
+            phishing: '#f97316', // Orange
+            dos: '#eab308' // Yellow
+        };
+        
+        /**
+         * Initializes the canvas and sets up the network nodes.
+         */
+        function initThreatMonitor() {
+            canvas = document.getElementById('threat-canvas');
+            if (!canvas) return; // Exit if the element is not found
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+
+            // Create a central server node
+            nodes.push({ x: width / 2, y: height / 2, radius: 25, color: '#3b82f6', isServer: true });
+
+            // Create client nodes orbiting the server
+            const numClients = 10;
+            const orbitRadius = Math.min(width, height) * 0.3;
+            for (let i = 0; i < numClients; i++) {
+                const angle = (i / numClients) * Math.PI * 2;
+                nodes.push({
+                    x: width / 2 + orbitRadius * Math.cos(angle),
+                    y: height / 2 + orbitRadius * Math.sin(angle),
+                    radius: 8,
+                    color: '#06b6d4',
+                    isServer: false,
+                    initialAngle: angle
+                });
+            }
+
+            window.addEventListener('resize', resizeCanvas, false);
+            animateThreatMonitor();
+        }
+
+        /**
+         * Resizes the canvas to fit its container.
+         */
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            width = container.clientWidth;
+            height = container.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        /**
+         * Draws the network connections and nodes.
+         */
+        function drawNetwork() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = 'rgba(64, 64, 64, 0.5)';
+            ctx.lineWidth = 1;
+
+            // Draw connections between nodes
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.stroke();
+                }
+            }
+            
+            // Draw nodes
+            nodes.forEach(node => {
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                ctx.fillStyle = node.color;
+                ctx.shadowColor = node.color;
+                ctx.shadowBlur = node.isServer ? 20 : 10;
+                ctx.fill();
+            });
+
+            ctx.shadowBlur = 0; // Reset shadow for other drawings
+        }
+
+        /**
+         * Spawns a new threat from a random edge of the canvas.
+         */
+        function spawnThreat() {
+            const side = Math.floor(Math.random() * 4);
+            let startX, startY;
+            const targetNode = nodes[0]; // Target is always the central server
+
+            switch (side) {
+                case 0: // Top
+                    startX = Math.random() * width;
+                    startY = -10;
+                    break;
+                case 1: // Right
+                    startX = width + 10;
+                    startY = Math.random() * height;
+                    break;
+                case 2: // Bottom
+                    startX = Math.random() * width;
+                    startY = height + 10;
+                    break;
+                case 3: // Left
+                    startX = -10;
+                    startY = Math.random() * height;
+                    break;
+            }
+
+            const dx = targetNode.x - startX;
+            const dy = targetNode.y - startY;
+            const angle = Math.atan2(dy, dx);
+            const speed = Math.random() * 1.5 + 0.5;
+            const threatType = Object.values(ThreatType)[Math.floor(Math.random() * Object.keys(ThreatType).length)];
+
+            threats.push({
+                x: startX,
+                y: startY,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                color: ThreatColor[threatType],
+                radius: 4,
+                type: threatType
+            });
+        }
+
+        /**
+         * Updates and draws threats.
+         */
+        function updateThreats() {
+            for (let i = threats.length - 1; i >= 0; i--) {
+                const threat = threats[i];
+                threat.x += threat.vx;
+                threat.y += threat.vy;
+                
+                // Check for collision with the central server node
+                const serverNode = nodes[0];
+                const distance = Math.hypot(threat.x - serverNode.x, threat.y - serverNode.y);
+                if (distance < serverNode.radius) {
+                    // Threat neutralized! Create an explosion and remove it.
+                    explosions.push({ x: threat.x, y: threat.y, radius: 0, color: threat.color, particles: [] });
+                    for (let j = 0; j < 20; j++) {
+                        explosions[explosions.length - 1].particles.push({
+                            x: threat.x,
+                            y: threat.y,
+                            vx: (Math.random() - 0.5) * 5,
+                            vy: (Math.random() - 0.5) * 5,
+                            life: 1
+                        });
+                    }
+                    threats.splice(i, 1);
+                } else if (threat.x < -20 || threat.x > width + 20 || threat.y < -20 || threat.y > height + 20) {
+                    // Remove threats that go off-screen (shouldn't happen with targeting)
+                    threats.splice(i, 1);
+                }
+
+                ctx.beginPath();
+                ctx.arc(threat.x, threat.y, threat.radius, 0, Math.PI * 2);
+                ctx.fillStyle = threat.color;
+                ctx.shadowColor = threat.color;
+                ctx.shadowBlur = 10;
+                ctx.fill();
+            }
+        }
+        
+        /**
+         * Updates and draws explosions.
+         */
+        function updateExplosions() {
+            for (let i = explosions.length - 1; i >= 0; i--) {
+                const explosion = explosions[i];
+                explosion.radius += 1;
+                explosion.particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= 0.05;
+                    ctx.fillStyle = `rgba(${parseInt(explosion.color.slice(1,3), 16)}, ${parseInt(explosion.color.slice(3,5), 16)}, ${parseInt(explosion.color.slice(5,7), 16)}, ${p.life})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                if (explosion.radius > 50) {
+                    explosions.splice(i, 1);
+                }
+            }
+        }
+
+        /**
+         * Main animation loop for the Threat Monitor.
+         */
+        function animateThreatMonitor(timestamp) {
+            requestAnimationFrame(animateThreatMonitor);
+            
+            const now = Date.now();
+            if (now - lastThreatSpawn > THREAT_SPAWN_INTERVAL) {
+                spawnThreat();
+                lastThreatSpawn = now;
+            }
+
+            drawNetwork();
+            updateThreats();
+            updateExplosions();
+        }
+
+        // Start everything when the DOM is fully loaded and ready
+        document.addEventListener('DOMContentLoaded', function() {
+            setupIntersectionObserver();
+            setupSmoothScroll();
+            initThreatMonitor();
+        });
+    </script>
+</body>
+</html>
